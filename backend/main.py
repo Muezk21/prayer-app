@@ -126,12 +126,12 @@ async def api_search(q: str = Query(...)):
 
 
 # --- Serve static frontend (built with Vite) ---
-BASE_DIR = Path(__file__).resolve().parent
-DIST_DIR = (BASE_DIR.parent / "frontend" / "dist").resolve()
-INDEX_FILE = DIST_DIR / "index.html"
+# BASE_DIR = Path(__file__).resolve().parent
+# DIST_DIR = (BASE_DIR.parent / "frontend" / "dist").resolve()
+# INDEX_FILE = DIST_DIR / "index.html"
 
-if DIST_DIR.exists():
-    app.mount("/", StaticFiles(directory=str(DIST_DIR), html=True), name="static")
+# if DIST_DIR.exists():
+#   app.mount("/", StaticFiles(directory=str(DIST_DIR), html=True), name="static")
 
 # Optional fallback if StaticFiles isn't mounted (no build yet)
 @app.get("/")
