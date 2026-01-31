@@ -136,6 +136,4 @@ async def api_search(q: str = Query(...)):
 # Optional fallback if StaticFiles isn't mounted (no build yet)
 @app.get("/")
 def root_fallback():
-    if INDEX_FILE.exists():
-        return FileResponse(str(INDEX_FILE))
-    return {"message": "Frontend not built yet. Build it by running `npm run build` in ./frontend"}
+    return {"message": "Prayer App API is running", "status": "ok"}
